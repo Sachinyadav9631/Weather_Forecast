@@ -1,9 +1,9 @@
-// maintain a small state for current city
+
 const state = {
     currentCity: ''
 };
 
-// helper to get integer between min and max inclusive
+
 function getRandomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
@@ -21,7 +21,7 @@ function searchWeather() {
     state.currentCity = city;
     document.getElementById('city').innerText = city;
 
-    // generate simulated weather values with realistic bounds
+    
     const temp = getRandomInt(15, 35);
     const humidity = getRandomInt(30, 90);
     const wind = getRandomInt(0, 20);
@@ -42,13 +42,13 @@ function searchWeather() {
     document.getElementById('condition').innerText = chosen.text;
     document.querySelector('.weather-card .icon').innerText = chosen.icon;
 
-    // also build a simple 5‑day forecast
+    
     generateForecast();
 }
 
 function refreshWeather() {
     if (state.currentCity) {
-        // just re-run the search with the existing city instead of reloading the page
+      
         searchWeather();
     } else {
         alert('Search for a city first before refreshing.');
